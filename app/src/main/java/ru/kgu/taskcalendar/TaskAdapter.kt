@@ -27,8 +27,10 @@ class TaskAdapter(
     override fun onBindViewHolder(holder: TaskViewHolder, position: Int) {
         val task = tasks[position]
         holder.title.text = task.title
-        holder.date.text = task.date
+        holder.date.text = "${task.date} ${task.time}".trim()
         holder.done.isChecked = task.isDone
+        holder.done.isClickable = false
+        holder.done.isFocusable = false
         holder.itemView.setOnClickListener {
             onItemClick(task)
         }

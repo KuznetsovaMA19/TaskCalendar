@@ -20,14 +20,38 @@ class TaskViewModel(application: Application) : AndroidViewModel(application) {
             initialValue = emptyList()
         )
 
-    fun addTask(title: String, description: String, date: String) {
+    fun addTask(
+        title: String,
+        description: String,
+        date: String,
+        time: String = "",
+        isDone: Boolean = false
+    ) {
         viewModelScope.launch {
             val newTask = Task(
                 title = title,
                 description = description,
-                date = date
+                date = date,
+                time = time,
+                isDone = isDone
             )
             repository.insertTask(newTask)
         }
+    }
+
+    fun updateTask(task: Task) {
+        viewModelScope.launch {
+            repository.updateTask(task)
+        }
+    }
+
+    fun deleteTask(task: Task) {
+        viewModelScope.launch {
+            repository.deleteTask(task)
+        }
+    }
+
+    suspend fun getTaskById(taskId: Long): Task? {
+        return repository.getTaskById(taskId)
     }
 }
