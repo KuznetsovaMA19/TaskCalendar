@@ -4,23 +4,19 @@ import kotlinx.coroutines.flow.Flow
 
 class TaskRepository(private val taskDao: TaskDao) {
 
-    fun getAllTasks(): Flow<List<Task>> {
-        return taskDao.getAllTasks()
-    }
+    fun getAllTasks(): Flow<List<Task>> = taskDao.getAllTasks()
 
-    suspend fun insertTask(task: Task) {
-        taskDao.insert(task)
-    }
+    fun getTasksByDate(date: String): Flow<List<Task>> = taskDao.getTasksByDate(date)
 
-    suspend fun updateTask(task: Task) {
-        taskDao.update(task)
-    }
+    fun getDatesWithTasks(): Flow<List<String>> = taskDao.getDatesWithTasks()
 
-    suspend fun deleteTask(task: Task) {
-        taskDao.delete(task)
-    }
+    suspend fun insertTask(task: Task): Long = taskDao.insert(task)
 
-    suspend fun getTaskById(taskId: Long): Task? {
-        return taskDao.getTaskById(taskId)
-    }
+    suspend fun updateTask(task: Task) = taskDao.update(task)
+
+    suspend fun deleteTask(task: Task) = taskDao.delete(task)
+
+    suspend fun getTaskById(taskId: Long): Task? = taskDao.getTaskById(taskId)
+
+    suspend fun deleteAll() = taskDao.deleteAll()
 }

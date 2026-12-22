@@ -9,7 +9,8 @@ import androidx.recyclerview.widget.RecyclerView
 
 class TaskAdapter(
     private var tasks: List<Task>,
-    private val onItemClick: (Task) -> Unit
+    private val onItemClick: (Task) -> Unit,
+    private val onDoneChange: (Task, Boolean) -> Unit = { _, _ -> }
 ) : RecyclerView.Adapter<TaskAdapter.TaskViewHolder>() {
 
     class TaskViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -28,9 +29,15 @@ class TaskAdapter(
         val task = tasks[position]
         holder.title.text = task.title
         holder.date.text = "${task.date} ${task.time}".trim()
+
+        holder.done.setOnCheckedChangeListener(null)
         holder.done.isChecked = task.isDone
-        holder.done.isClickable = false
-        holder.done.isFocusable = false
+        holder.done.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked != task.isDone) {
+                onDoneChange(task, isChecked)
+            }
+        }
+
         holder.itemView.setOnClickListener {
             onItemClick(task)
         }

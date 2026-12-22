@@ -58,6 +58,12 @@ class AddEditTaskActivity : AppCompatActivity() {
         taskId = intent.getLongExtra("task_id", -1L)
         isEditMode = taskId != -1L
 
+        intent.getStringExtra("initial_date")?.let {
+            selectedDate = runCatching {
+                LocalDate.parse(it, dateFormatter)
+            }.getOrDefault(LocalDate.now())
+        }
+
         dateEditText.setText(selectedDate.format(dateFormatter))
         timeEditText.setText(selectedTime.format(timeFormatter))
 

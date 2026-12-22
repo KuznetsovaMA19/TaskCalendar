@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.Flow
 interface TaskDao {
 
     @Insert
-    suspend fun insert(task: Task)
+    suspend fun insert(task: Task): Long
 
     @Update
     suspend fun update(task: Task)
@@ -27,6 +27,9 @@ interface TaskDao {
 
     @Query("SELECT * FROM tasks WHERE date = :date ORDER BY time")
     fun getTasksByDate(date: String): Flow<List<Task>>
+
+    @Query("SELECT DISTINCT date FROM tasks")
+    fun getDatesWithTasks(): Flow<List<String>>
 
     @Query("DELETE FROM tasks")
     suspend fun deleteAll()

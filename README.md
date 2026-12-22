@@ -17,9 +17,9 @@
 ## Сборка
 Открыть проект в Android Studio, нажать Run.
 
-## Отчеты и скриншоты (Этапы 1-5)
+## Отчеты и скриншоты (Этапы 1-6)
 
-- [Отчет по этапам 1-4](reports/reports.md)
+- [Отчет по этапам 1-6](reports/reports.md)
 - [Схема экранов](reports/Shema.jpg)
 - [Схема архитектуры](reports/architecture.png)
 - **Скриншоты работы приложения:**
@@ -34,3 +34,7 @@
       ![Ошибка валидации](reports/screen_validation_error.png)
     - Удаление свайпом с подтверждением:  
       ![Удаление свайпом](reports/screen_swipe_delete.png)
+    - Календарь и задачи выбранного дня:  
+      ![Календарь](reports/screen_calendar.png)
+    - Системное уведомление о задаче:  
+      ![Уведомление](reports/screen_notification.png)
